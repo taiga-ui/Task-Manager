@@ -1,17 +1,10 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-import {
-  mockLogs,
-  mockProjects,
-  mockTasks,
-  type InternalTask,
-} from "@/src/mock/data";
+import { mockLogs, mockTasks, type InternalTask } from "@/src/mock/data";
 import {
   CompleteTaskInput,
-  CreateProjectInput,
   CreateTaskInput,
   CreateTaskLogInput,
-  Project,
   Summary,
   Task,
   TaskLog,
@@ -19,7 +12,6 @@ import {
 
 let tasksStore: InternalTask[] = [...mockTasks];
 let logsStore: TaskLog[] = [...mockLogs];
-let projectsStore: Project[] = [...mockProjects];
 
 const LOGS_STORAGE_KEY = "task-management:logs";
 
@@ -61,32 +53,12 @@ export const getTasks = async (): Promise<Task[]> => {
   return tasksStore.map(toPublicTask);
 };
 
-export const getProjects = async (): Promise<Project[]> => {
-  await sleep(120);
-  return [...projectsStore];
-};
-
-export const createProject = async (
-  input: CreateProjectInput,
-): Promise<Project> => {
-  await sleep(120);
-  const newProject: Project = {
-    id: "p-" + String(Date.now()),
-    name: input.name,
-    ownerId: input.ownerId,
-  };
-
-  projectsStore = [newProject, ...projectsStore];
-  return newProject;
-};
-
 export const createTask = async (input: CreateTaskInput): Promise<Task> => {
   await sleep(120);
   const newTask: InternalTask = {
     id: "t-" + String(Date.now()),
     title: input.title,
     plannedTime: input.plannedTime,
-    projectId: input.projectId,
     createdAt: input.createdAt ?? new Date().toISOString(),
   };
 
@@ -97,17 +69,6 @@ export const createTask = async (input: CreateTaskInput): Promise<Task> => {
 export const deleteTask = async (taskId: string): Promise<void> => {
   await sleep(120);
   tasksStore = tasksStore.filter((task) => task.id !== taskId);
-};
-
-export const deleteProject = async (projectId: string): Promise<void> => {
-  await sleep(120);
-  projectsStore = projectsStore.filter((project) => project.id !== projectId);
-  tasksStore = tasksStore.filter((task) => task.projectId !== projectId);
-  const nextLogs = logsStore.filter((log) => log.projectId !== projectId);
-  if (nextLogs.length !== logsStore.length) {
-    logsStore = nextLogs;
-    await persistLogs();
-  }
 };
 
 export const completeTask = async ({
@@ -140,7 +101,6 @@ export const createTaskLog = async (
     id: "l-" + String(Date.now()),
     userId: input.userId,
     taskId: input.taskId,
-    projectId: input.projectId ?? null,
     actualTime: input.actualTime,
     comment: input.comment,
     createdAt: new Date().toISOString(),
@@ -171,31 +131,6 @@ export const getSummary = async (): Promise<Summary> => {
     totalMinutes,
     completedCount: todayLogs.length,
   };
-};
-
-export const getProjectProgress = async (): Promise<
-  {
-    project: Project;
-    totalCount: number;
-    completedCount: number;
-  }[]
-> => {
-  await sleep(120);
-
-  return projectsStore.map((project) => {
-    const projectTasks = tasksStore.filter(
-      (task) => task.projectId === project.id,
-    );
-    const completedCount = projectTasks.filter(
-      (task) => !!task.completedAt,
-    ).length;
-
-    return {
-      project,
-      totalCount: projectTasks.length,
-      completedCount,
-    };
-  });
 };
 
 export const getIncompleteTasks = async (): Promise<Task[]> => {

@@ -15,10 +15,9 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useTasksContext } from "@/src/hooks/TasksProvider";
 
 export const CreateTaskScreen = () => {
-  const { createNewProject, createNewTask } = useTasksContext();
+  const { createNewTask } = useTasksContext();
 
   const [title, setTitle] = useState("");
-  const [projectName, setProjectName] = useState("");
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [calendarVisible, setCalendarVisible] = useState(false);
   const [calendarMonth, setCalendarMonth] = useState(() => {
@@ -28,10 +27,6 @@ export const CreateTaskScreen = () => {
   const [tempSelectedDate, setTempSelectedDate] = useState(new Date());
 
   const canSubmit = useMemo(() => title.trim().length > 0, [title]);
-  const canCreateProject = useMemo(
-    () => projectName.trim().length > 0,
-    [projectName],
-  );
 
   const handleCreate = async () => {
     if (!canSubmit) {
@@ -54,20 +49,6 @@ export const CreateTaskScreen = () => {
 
     setTitle("");
     Alert.alert("作成完了", "タスクを追加しました。");
-  };
-
-  const handleCreateProject = async () => {
-    if (!canCreateProject) {
-      return;
-    }
-
-    await createNewProject({
-      name: projectName.trim(),
-      ownerId: "owner-1",
-    });
-
-    setProjectName("");
-    Alert.alert("作成完了", "プロジェクトを作成しました。");
   };
 
   const monthLabel = useMemo(() => {
@@ -185,29 +166,6 @@ export const CreateTaskScreen = () => {
           <Text style={styles.submitText}>タスクを追加</Text>
         </Pressable>
 
-        <View style={styles.divider} />
-
-        <Text style={styles.sectionTitle}>プロジェクト作成</Text>
-        <Text style={styles.helperText}>
-          プロジェクトのタスクはプロジェクトの詳細画面から追加します。
-        </Text>
-        <Text style={styles.label}>プロジェクト名</Text>
-        <TextInput
-          value={projectName}
-          onChangeText={setProjectName}
-          placeholder="例: 共同研究"
-          style={styles.input}
-        />
-        <Pressable
-          onPress={handleCreateProject}
-          style={({ pressed }) => [
-            styles.submitButton,
-            !canCreateProject && styles.disabled,
-            pressed && styles.pressed,
-          ]}
-        >
-          <Text style={styles.submitText}>プロジェクトを作成</Text>
-        </Pressable>
       </ScrollView>
 
       <Modal
@@ -379,11 +337,6 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.85,
-  },
-  divider: {
-    marginBottom: 12,
-    height: 1,
-    backgroundColor: "#E2E8F0",
   },
   sectionTitle: {
     fontSize: 20,

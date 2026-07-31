@@ -1,5 +1,5 @@
-import { ProjectsScreen } from "@/src/screens/ProjectsScreen";
+import { Redirect } from "expo-router";
 
 export default function ProjectsTab() {
-  return <ProjectsScreen />;
+  return <Redirect href="/(tabs)" />;
 }

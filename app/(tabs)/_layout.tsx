@@ -29,15 +29,6 @@ export default function TabLayout() {
           }}
         />
         <Tabs.Screen
-          name="projects"
-          options={{
-            title: "プロジェクト",
-            tabBarIcon: ({ color }) => (
-              <IconSymbol size={25} name="folder.fill" color={color} />
-            ),
-          }}
-        />
-        <Tabs.Screen
           name="logs"
           options={{
             title: "ログ",
