@@ -1,50 +1,179 @@
-# Welcome to your Expo app 👋
+# ✅ Task Manager
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+> **「実行したくなる・続けたくなる」をコンセプトに開発した、個人向けタスク管理アプリ**です。
 
-## Get started
+一般的なToDoアプリのように「管理すること」を目的とするのではなく、
 
-1. Install dependencies
+**「実行し、積み上げを実感すること」**
 
-   ```bash
-   npm install
-   ```
+に重点を置いて設計しました。
 
-2. Start the app
+タスク完了後には作業時間や一言コメントを記録でき、日々の積み上げを可視化することで、自然と継続したくなる体験を目指しています。
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+# 📋 Project Overview
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+| 項目          | 内容                                                             |
+| ----------- | -------------------------------------------------------------- |
+| **プロジェクト名** | Task Manager                                                   |
+| **開発形態**    | 個人開発                                                           |
+| **開発期間**    | 約1か月                                                           |
+| **役割**      | 要件定義・UI/UX設計・アプリ設計・フロントエンド実装                                   |
+| **使用技術**    | React Native / TypeScript / Expo / AsyncStorage / Git / GitHub |
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+# 🎯 Background
 
-When you're ready, run:
+日々のタスク管理では、
 
-```bash
-npm run reset-project
-```
+* タスクを登録して終わってしまう
+* モチベーションが続かない
+* 達成感を感じにくい
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+といった課題があります。
 
-## Learn more
+そこで本アプリでは、
 
-To learn more about developing your project with Expo, look at the following resources:
+**「管理すること」よりも「実行すること」**
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+に焦点を当て、タスクを完了した達成感や積み上げを実感できる体験を重視しました。
 
-## Join the community
+また、多機能化するのではなく、毎日迷わず使えるシンプルなUIを意識して設計しました。
 
-Join our community of developers creating universal apps.
+---
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+# 📋 Requirements
+
+企画段階では、
+
+**「本当に毎日使いたくなるタスク管理アプリとは何か」**
+
+をテーマに要件定義を行いました。
+
+実装した主な機能は以下の通りです。
+
+* ✅ タスク管理
+* 📈 積み上げログ
+* 📊 作業時間の可視化
+* 🔔 リマインダー通知
+* ✍️ タスク完了時の一言メモ
+* 📅 継続状況の可視化
+
+---
+
+# 👨‍💻 My Contributions
+
+本プロジェクトは個人開発のため、企画から設計・実装まで全て担当しました。
+
+* 要件定義
+* UI/UX設計
+* 画面設計
+* コンポーネント設計
+* 状態管理
+* データ設計
+* フロントエンド実装
+
+画面ごとの責務を明確にし、保守性・拡張性を考慮したコンポーネント設計を意識して開発しました。
+
+---
+
+# ✨ Project Features
+
+本アプリでは以下の機能を実装しました。
+
+* ✅ タスクの作成・編集・削除
+* ⏱ タスク完了時の作業時間記録
+* ✍️ 完了時の一言コメント記録
+* 📈 積み上げログの表示
+* 📊 作業時間の可視化
+* 🔔 リマインダー通知
+* 📅 継続状況の表示
+
+---
+
+# 💡 What I Focused On
+
+## 📱 UI・UX
+
+本プロジェクトでは、
+
+**「開きたくなる」「続けたくなる」**
+
+という体験を最も重視しました。
+
+そのため、
+
+* 操作回数をできるだけ減らす画面設計
+* シンプルで迷わないUI
+* タスク完了時の達成感を得られる導線
+* 積み上げを実感できる情報の見せ方
+
+を意識して設計・実装しました。
+
+---
+
+## 📈 積み上げログ
+
+一般的なToDoリストではなく、
+
+**「これまで何を積み上げてきたか」**
+
+を振り返られるログ画面を設計しました。
+
+タスク完了時に記録した作業時間やコメントを一覧で確認できるほか、作業時間をグラフで可視化することで、日々の積み重ねを実感できるよう工夫しました。
+
+---
+
+## 🧩 保守性・拡張性を意識した設計
+
+今後の機能追加を見据え、
+
+* コンポーネントの分割
+* 状態管理の整理
+* データ構造の統一
+
+を意識して設計しました。
+
+これにより、新しい画面や機能を追加しやすい構成となるよう工夫しています。
+
+---
+
+# 📷 Screenshots
+
+### ホーム画面
+
+（画像）
+
+### タスク作成画面
+
+（画像）
+
+### タスク完了画面
+
+（画像）
+
+### 積み上げログ画面
+
+（画像）
+
+### 設定画面
+
+（画像）
+
+---
+
+# 🔒 Repository
+
+本リポジトリでは、React Native・Expoを用いて開発したTask Managerを公開しています。
+
+---
+
+# 📝 Note
+
+本プロジェクトでは、「実行したくなる・続けたくなるタスク管理」をテーマに、企画・設計から実装まで一人で行いました。
+
+単にタスクを管理するだけではなく、作業時間やコメント、積み上げログを通して達成感や継続のモチベーションを得られる体験を目指して設計しています。
+
+また、画面構成やコンポーネント設計についても、保守性や将来的な機能追加を考慮した構成を意識して開発しました。
