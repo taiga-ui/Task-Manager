@@ -77,7 +77,6 @@ export const HomeScreen = () => {
         visible={!!selectedTask}
         task={selectedTask}
         isLastTask={tasks.length === 1}
-        context="personal"
         onClose={() => setSelectedTask(null)}
         onSubmit={handleCompleteWithAnimation}
       />

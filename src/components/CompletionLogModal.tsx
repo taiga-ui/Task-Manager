@@ -16,7 +16,6 @@ type Props = {
   visible: boolean;
   task: Task | null;
   isLastTask?: boolean;
-  context?: "personal" | "project";
   onClose: () => void;
   onSubmit: (input: {
     taskId: string;
@@ -29,23 +28,10 @@ const ITEM_HEIGHT = 36;
 const VISIBLE_ITEMS = 5;
 const LOOP_COUNT = 3;
 
-const getMessage = (context: "personal" | "project", isLastTask: boolean) => {
-  if (context === "project") {
-    return "ナイス！プロジェクトが進みました";
-  }
-
-  if (isLastTask) {
-    return "おつかれさま！";
-  }
-
-  return "おつかれさま！";
-};
-
 export const CompletionLogModal = ({
   visible,
   task,
   isLastTask = false,
-  context = "personal",
   onClose,
   onSubmit,
 }: Props) => {
@@ -202,7 +188,7 @@ export const CompletionLogModal = ({
     }
   };
 
-  const message = getMessage(context, isLastTask);
+  const message = "おつかれさま！";
 
   const getItemStyle = (index: number, offsetY: number) => {
     const centerIndex = Math.round(offsetY / ITEM_HEIGHT);

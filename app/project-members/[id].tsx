@@ -1,13 +1,5 @@
-import { Stack } from "expo-router";
-
-import { TasksProvider } from "@/src/hooks/TasksProvider";
-import { ProjectMembersScreen } from "@/src/screens/ProjectMembersScreen";
+import { Redirect } from "expo-router";
 
 export default function ProjectMembersRoute() {
-  return (
-    <TasksProvider>
-      <Stack.Screen options={{ headerShown: false }} />
-      <ProjectMembersScreen />
-    </TasksProvider>
-  );
+  return <Redirect href="/(tabs)" />;
 }

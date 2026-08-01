@@ -1,4 +1,4 @@
-import { Project, Task, TaskLog } from "@/src/types/task";
+import { Task, TaskLog } from "@/src/types/task";
 
 type InternalTask = Task & {
   completedAt?: string;
@@ -13,39 +13,29 @@ const shiftMinutes = (base: Date, minutes: number) => {
   return d.toISOString();
 };
 
-export const mockProjects: Project[] = [
-  { id: "p1", name: "サークル新歓準備", ownerId: "user-1" },
-  { id: "p2", name: "実験", ownerId: "user-1" },
-  { id: "p3", name: "旅行準備", ownerId: "user-1" },
-];
-
 export const mockTasks: InternalTask[] = [
   {
     id: "t1",
     title: "実験レポート作成",
     plannedTime: 30,
-    projectId: "p2",
     createdAt: shiftMinutes(now, -240),
   },
   {
     id: "t2",
     title: "英語プレゼン資料作成",
     plannedTime: 15,
-    projectId: "p2",
     createdAt: shiftMinutes(now, -180),
   },
   {
     id: "t3",
     title: "プログラミング勉強",
     plannedTime: 60,
-    projectId: null,
     createdAt: shiftMinutes(now, -120),
   },
   {
     id: "t4",
     title: "ゼミ資料の整理",
     plannedTime: 25,
-    projectId: "p1",
     createdAt: shiftMinutes(now, -80),
     completedAt: shiftMinutes(now, -70),
   },
@@ -53,7 +43,6 @@ export const mockTasks: InternalTask[] = [
     id: "t5",
     title: "サークル",
     plannedTime: 20,
-    projectId: "p1",
     createdAt: todayISO,
   },
 ];
