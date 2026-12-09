@@ -135,4 +135,4 @@ npm run web
 
 ## 🔗 Repository
 
-[https://github.com/taiga-ui/Task-Manager](https://github.com/taiga-ui/Task-Manager)
+[taiga-ui/Task-Manager](https://github.com/taiga-ui/Task-Manager)
