@@ -116,7 +116,7 @@ src/
 
 ---
 
-## 🚀 Setup & Run
+## ⚙️ Setup & Run
 
 ```bash
 npm install
