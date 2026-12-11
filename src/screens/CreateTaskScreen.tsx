@@ -272,10 +272,6 @@ export const CreateTaskScreen = () => {
         onRequestClose={handleCancelCalendar}
       >
         <View style={styles.modalBackdrop}>
-          <Pressable
-            style={styles.modalBackdropPress}
-            onPress={handleCancelCalendar}
-          />
           <View style={styles.modalSheet}>
             <View style={styles.modalPanel}>
               <Text style={styles.modalTitle}>日付</Text>
